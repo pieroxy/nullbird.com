@@ -1,0 +1,55 @@
+{{</templates/layout}}
+  {{$title}}MOM, mother of mailboxes: nullbird{{/title}}
+  {{$description}}MOM adds spam filtering and mail rules to any IMAP mailbox, for people who run their own mail server. Nothing about your mail leaves your machine.{{/description}}
+  {{$page}}projects{{/page}}
+  {{$content}}
+    <section class="page-hero project-hero">
+      <div class="container">
+        <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
+        <h1 class="project-title">MOM</h1>
+        <p class="project-pitch">Mother of mailboxes: spam filtering and mail rules for any IMAP mailbox, built for people who run their own mail server.</p>
+        <dl class="facts">
+          <div><dt>Runs on</dt><dd>Java 17, any IMAPS server</dd></div>
+          <div><dt>Interface</dt><dd>Web UI</dd></div>
+          <div><dt>License</dt><dd>GPL-3.0</dd></div>
+          <div><dt>Latest release</dt><dd>v2.1.1</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <article class="prose container">
+      <h2>The problem</h2>
+      <p>Mail servers and mail clients both come with spam filters and rules. But every time you switch software, you set it all up again from scratch.</p>
+      <p>MOM only needs IMAP, so it doesn’t care what’s behind it. Point it at a new server and everything, rules included, keeps working.</p>
+      <p class="aside">On Gmail or Outlook.com? You’re already covered, you don’t need MOM.</p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Checks SPF, DKIM, DMARC and FCrDNS itself, on every message.</li>
+        <li>Rules on the sender and the subject, combined with AND, OR and NOT. Matching mail can be moved, marked as read, forwarded or redirected.</li>
+        <li>Learns rules by example: drop an email into a folder, and similar mail gets the same treatment from then on.</li>
+        <li>Spots phishing tells, like an address hidden in the sender’s name or look-alike characters (“Pаypal” with a Cyrillic “а”).</li>
+        <li>Detects spam with three classifiers, trained locally on your own mail.</li>
+        <li>Checks your own setup: is your mail configured to be delivered? SPF, DKIM, DMARC, reverse DNS, MX, DANE, MTA-STS and more.</li>
+        <li>A web UI to manage accounts and rules, with per-account stats and a log showing, for each message, every rule it went through and why.</li>
+      </ul>
+
+      <h2>Where your data goes</h2>
+      <p>Nowhere. Filtering only does DNS lookups for the SPF, DKIM, DMARC and FCrDNS checks: they reveal sender domains and IPs, never message content. Reputation lists are downloaded periodically, never queried for a specific message.</p>
+
+      <h2>Get started</h2>
+      <p>Download the jar from the <a href="https://github.com/pieroxy/mother-of-mailboxes/releases/latest">latest release</a> and run it in an empty folder:</p>
+      <pre><code>mkdir mom &amp;&amp; cd mom
+java -jar mom-core-&lt;version&gt;.jar .</code></pre>
+      <p>On the first start, MOM prints the web UI’s address and a temporary password. A setup wizard then walks you through adding your first mail account.</p>
+
+      <h2>Learn more</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/pieroxy/mother-of-mailboxes/blob/main/docs/quickstart.md">Quick start guide</a></li>
+        <li><a href="https://github.com/pieroxy/mother-of-mailboxes/blob/main/docs/running.md">Running MOM as a service</a></li>
+        <li><a href="https://github.com/pieroxy/mother-of-mailboxes">Source code</a></li>
+        <li><a href="https://github.com/pieroxy/mother-of-mailboxes/issues">Questions and bug reports</a></li>
+      </ul>
+    </article>
+  {{/content}}
+{{//templates/layout}}

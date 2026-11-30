@@ -1,0 +1,52 @@
+{{</templates/layout}}
+  {{$title}}conkw: nullbird{{/title}}
+  {{$description}}conkw is real-time monitoring for all your machines, with a tiny footprint. The server runs on a Raspberry Pi, the dashboard on any screen.{{/description}}
+  {{$page}}projects{{/page}}
+  {{$content}}
+    <section class="page-hero project-hero">
+      <div class="container">
+        <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
+        <h1 class="project-title">conkw</h1>
+        <p class="project-pitch">Serious monitoring. In your pocket.</p>
+        <p class="project-sub">Real-time dashboards for all your machines. The server runs on a Raspberry Pi, the dashboard on any screen, down to a 2011 iPad.</p>
+        <dl class="facts">
+          <div><dt>Server</dt><dd>Java 8 or later</dd></div>
+          <div><dt>Screen</dt><dd>Any browser, iOS 9.3.5 included</dd></div>
+          <div><dt>License</dt><dd>GPL-2.0</dd></div>
+          <div><dt>Status</dt><dd>In development</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <article class="prose container">
+      <h2>The problem</h2>
+      <p>Monitoring tools are either heavy platforms built for data centers, or a desktop widget that takes screen space or hides behind your windows.</p>
+      <p>conkw gives you real-time monitoring of every machine you own, on a screen of its own: a phone, a tablet, an old laptop. The server runs on your machine, the dashboard in any browser.</p>
+
+      <h2>What it shows</h2>
+      <ul>
+        <li>System metrics: CPU, memory, disk space and activity, network, battery, software RAID, temperatures.</li>
+        <li>Several machines on one screen, whether they run Windows, macOS or Linux.</li>
+        <li>Your own data: latest emails, weather forecast, stock prices, news, the song playing right now.</li>
+      </ul>
+
+      <h2>Tiny footprint</h2>
+      <ul>
+        <li>The dashboard works on an iPad 2 or an iPhone 4S, both from 2011, and renders hundreds of gauges in about 50&nbsp;ms.</li>
+        <li>The server uses less than 1.5% CPU on a Raspberry Pi 1 B+, and around 170&nbsp;MB of memory.</li>
+        <li>It runs anywhere Java 8 does, back to Windows Vista and Ubuntu 12.04.</li>
+      </ul>
+
+      <h2>Status</h2>
+      <p>conkw works and is useful today, but it isn’t considered stable yet: breaking changes can happen. Planning a bigger deployment? Start a discussion on GitHub first, and we’ll tell you what’s solid.</p>
+
+      <h2>Learn more</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/pieroxy/conkw/blob/main/doc/README.md">Getting started</a></li>
+        <li><a href="https://github.com/pieroxy/conkw/blob/main/doc/MY_SETUP.md">A real setup, explained</a></li>
+        <li><a href="https://github.com/pieroxy/conkw">Source code</a></li>
+        <li><a href="https://github.com/pieroxy/conkw/issues">Questions and bug reports</a></li>
+      </ul>
+    </article>
+  {{/content}}
+{{//templates/layout}}

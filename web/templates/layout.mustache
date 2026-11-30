@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{$title}}nullbird{{/title}}</title>
   <meta name="description" content="{{$description}}{{/description}}">
+  <link rel="preload" href="{{root}}assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{root}}assets/fonts/Castoro.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{root}}assets/css/main.css">
   {{$head}}{{/head}}
 </head>
-<body>
+<body data-page="{{$page}}{{/page}}">
+  <a class="skip-link" href="#main">Skip to content</a>
   {{>header}}
-  <main class="container">
+  <main id="main">
     {{$content}}{{/content}}
   </main>
   {{>footer}}

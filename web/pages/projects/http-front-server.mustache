@@ -1,0 +1,51 @@
+{{</templates/layout}}
+  {{$title}}http-front-server: nullbird{{/title}}
+  {{$description}}http-front-server is a reverse proxy written in Java: HTTPS, routing by domain, load balancing, static files, and requests held while a backend restarts.{{/description}}
+  {{$page}}projects{{/page}}
+  {{$content}}
+    <section class="page-hero project-hero">
+      <div class="container">
+        <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
+        <h1 class="project-title project-title-long">http-front-server</h1>
+        <p class="project-pitch">A reverse proxy written in Java: one front door for every service running on your server.</p>
+        <dl class="facts">
+          <div><dt>Runs on</dt><dd>Java 17</dd></div>
+          <div><dt>Configuration</dt><dd>One JSON file</dd></div>
+          <div><dt>License</dt><dd>Apache-2.0</dd></div>
+          <div><dt>Latest release</dt><dd>v1.0.9</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <article class="prose container">
+      <h2>The problem</h2>
+      <p>You run several services on one machine, each on its own port. You need a single entry point that handles HTTPS, sends each domain to the right service, and doesn’t show errors to visitors while one of them restarts.</p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>Routes requests by domain name and other attributes.</li>
+        <li>Handles HTTPS and compression.</li>
+        <li>Balances requests across several backends.</li>
+        <li>Holds requests while a backend restarts, instead of failing them.</li>
+        <li>Password-protects parts of your services.</li>
+        <li>Handles your redirections.</li>
+        <li>Serves static files, single-page applications included.</li>
+      </ul>
+      <p>It’s stable, and new features are in development.</p>
+
+      <h2>Get started</h2>
+      <p>No installation needed. Download the jar from the <a href="https://github.com/pieroxy/http-front-server/releases/latest">latest release</a>, save the configuration template and edit it:</p>
+      <pre><code>java -jar nullbird-hfs-core-&lt;version&gt;.jar --save-config-template proxy-conf.json</code></pre>
+      <p>Then run it with your configuration:</p>
+      <pre><code>java -jar nullbird-hfs-core-&lt;version&gt;.jar proxy-conf.json</code></pre>
+
+      <h2>Learn more</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/pieroxy/http-front-server/blob/main/doc/INDEX.md">Documentation</a></li>
+        <li><a href="https://github.com/pieroxy/http-front-server/blob/main/doc/ROADMAP.md">Roadmap</a></li>
+        <li><a href="https://github.com/pieroxy/http-front-server">Source code</a></li>
+        <li><a href="https://github.com/pieroxy/http-front-server/issues">Questions and bug reports</a></li>
+      </ul>
+    </article>
+  {{/content}}
+{{//templates/layout}}

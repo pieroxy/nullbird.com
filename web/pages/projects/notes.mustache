@@ -1,0 +1,60 @@
+{{</templates/layout}}
+  {{$title}}nullbird notes: nullbird{{/title}}
+  {{$description}}nullbird notes is simple, reliable note-taking on your own server. Your notes stay in plain files, on your machine.{{/description}}
+  {{$page}}projects{{/page}}
+  {{$content}}
+    <section class="page-hero project-hero">
+      <div class="container">
+        <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
+        <h1 class="project-title">notes</h1>
+        <p class="project-pitch">Simple notes that stay yours.</p>
+        <p class="project-sub">On your server, in plain files you can read and back up. Edit from any device without ever losing a word.</p>
+        <dl class="facts">
+          <div><dt>Runs on</dt><dd>Java 17 or Docker</dd></div>
+          <div><dt>Interface</dt><dd>Web app</dd></div>
+          <div><dt>License</dt><dd>GPL-3.0</dd></div>
+          <div><dt>Latest release</dt><dd>v1.2.1</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <article class="prose container">
+      <h2>The problem</h2>
+      <p>Note apps keep growing: accounts, plugins, subscriptions. And your notes end up in someone else’s cloud.</p>
+      <p>notes does one thing, writing things down, and does it well, on your own machine.</p>
+
+      <h2>Simple</h2>
+      <ul>
+        <li>Open it in a browser, write. That’s it.</li>
+        <li>One jar to run, as a systemd service or with Docker on amd64 and arm64, a Raspberry Pi included.</li>
+        <li>Several users, with an administration area to add them and reset passwords.</li>
+      </ul>
+
+      <h2>Reliable</h2>
+      <ul>
+        <li>Edits made on several devices are always merged, never dropped.</li>
+        <li>When two devices changed the same words, both versions are kept, one after the other, so you decide which one stays.</li>
+        <li>The sync always shows its state: you know whether your note is saved.</li>
+      </ul>
+      <p>Apps for iOS, macOS and Android are planned.</p>
+
+      <h2>Yours</h2>
+      <p>Your notes are plain JSON files, in a folder on your server. Nothing is sent anywhere else. Back it up like any other folder.</p>
+
+      <h2>Get started</h2>
+      <p>With Java 17 and the jar from the <a href="https://github.com/pieroxy/nullbird-notes/releases/latest">latest release</a>:</p>
+      <pre><code>mkdir notes
+java -jar notes-core-&lt;version&gt;.jar hash-password</code></pre>
+      <p>Write <code>notes/credentials.json</code> from <code>credentials.example.json</code>, with the printed object as the password. Then:</p>
+      <pre><code>java -jar notes-core-&lt;version&gt;.jar notes</code></pre>
+      <p>and open <code>http://localhost:8080</code>. Prefer Docker? The image is <code>ghcr.io/pieroxy/nullbird-notes</code>.</p>
+
+      <h2>Learn more</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/pieroxy/nullbird-notes#run">Configuration, systemd and Docker</a></li>
+        <li><a href="https://github.com/pieroxy/nullbird-notes">Source code</a></li>
+        <li><a href="https://github.com/pieroxy/nullbird-notes/issues">Questions and bug reports</a></li>
+      </ul>
+    </article>
+  {{/content}}
+{{//templates/layout}}

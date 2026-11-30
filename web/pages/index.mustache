@@ -1,8 +1,41 @@
 {{</templates/layout}}
-  {{$title}}nullbird{{/title}}
-  {{$description}}nullbird home page{{/description}}
+  {{$title}}nullbird: your server, your data, nobody else’s{{/title}}
+  {{$description}}nullbird makes small, open-source software you run on your own machine: mail filtering, notes, dashboards, a reverse proxy, and the lz-string library.{{/description}}
+  {{$page}}home{{/page}}
   {{$content}}
-    <h1>nullbird</h1>
-    <p>Placeholder home page.</p>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          <span class="hero-line hero-line-1">Your server.</span>
+          <span class="hero-line hero-line-2">Your data.</span>
+          <span class="hero-line hero-line-3">Nobody else’s.</span>
+        </h1>
+        <p class="hero-lead">We make small, open-source software you run on your own machine: mail filtering, notes, dashboards and a reverse proxy. Plus lz-string, a compression library for JavaScript.</p>
+      </div>
+    </section>
+
+    {{>/templates/project-list}}
+
+    <section class="values container" aria-labelledby="values-title">
+      <h2 id="values-title">How we build software</h2>
+      <div class="values-grid">
+        <div class="value">
+          <h3>It runs on your machine</h3>
+          <p>Download one file, run it. No cloud account, no subscription, no company that can switch it off.</p>
+        </div>
+        <div class="value">
+          <h3>Your data stays put</h3>
+          <p>Nothing leaves your server unless you ask. MOM filters your mail without sending a single message anywhere.</p>
+        </div>
+        <div class="value">
+          <h3>Light on resources</h3>
+          <p>conkw draws hundreds of live gauges on a 2011 iPad, and its server barely registers on a Raspberry Pi 1.</p>
+        </div>
+        <div class="value">
+          <h3>The source is open</h3>
+          <p>Everything is on GitHub. Read it, change it, and tell us what breaks.</p>
+        </div>
+      </div>
+    </section>
   {{/content}}
 {{//templates/layout}}

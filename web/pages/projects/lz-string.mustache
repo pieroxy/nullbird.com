@@ -1,0 +1,49 @@
+{{</templates/layout}}
+  {{$title}}lz-string: nullbird{{/title}}
+  {{$description}}lz-string is an LZ-based compression library for JavaScript. It compresses text into strings you can keep in localStorage or put in a URL.{{/description}}
+  {{$page}}projects{{/page}}
+  {{$content}}
+    <section class="page-hero project-hero">
+      <div class="container">
+        <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
+        <h1 class="project-title">lz-string</h1>
+        <p class="project-pitch">Compress text in JavaScript into strings you can keep in localStorage or put in a URL.</p>
+        <dl class="facts">
+          <div><dt>Install</dt><dd><code>npm install lz-string</code></dd></div>
+          <div><dt>Runs in</dt><dd>Browsers and Node.js</dd></div>
+          <div><dt>License</dt><dd>MIT</dd></div>
+          <div><dt>Latest release</dt><dd>1.5.0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <article class="prose container">
+      <h2>The problem</h2>
+      <p>localStorage only holds a few megabytes, and URLs have length limits. Text compresses well, but most compression formats produce binary data, which neither of them can store.</p>
+
+      <h2>What it does</h2>
+      <ul>
+        <li>LZ-based compression, written for JavaScript.</li>
+        <li>Outputs the kind of string you need: UTF-16 for localStorage, URI-safe for URLs, Base64, or a Uint8Array.</li>
+        <li>Comes with a command line tool.</li>
+        <li>Ported to many other languages, Java included, so a server can read what the browser compressed.</li>
+      </ul>
+
+      <h2>Get started</h2>
+      <pre><code>import LZString from "lz-string";
+
+const packed = LZString.compressToUTF16(text);
+const unpacked = LZString.decompressFromUTF16(packed);</code></pre>
+      <p>Or from the command line, once installed globally:</p>
+      <pre><code>lz-string input.txt &gt; output.txt</code></pre>
+
+      <h2>Learn more</h2>
+      <ul class="link-list">
+        <li><a href="https://pieroxy.net/blog/pages/lz-string/index.html">Documentation and live demo</a></li>
+        <li><a href="https://www.npmjs.com/package/lz-string">Package on npm</a></li>
+        <li><a href="https://github.com/pieroxy/lz-string">Source code</a></li>
+        <li><a href="https://github.com/pieroxy/lz-string/issues">Questions and bug reports</a></li>
+      </ul>
+    </article>
+  {{/content}}
+{{//templates/layout}}
