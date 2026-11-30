@@ -553,3 +553,13 @@ figcaption {
   .shot-phone img, .shot-tablet img, .wide-shot img { border-color: rgba(227, 235, 231, 0.18); }
   .hero-shot img { box-shadow: 0 2.5rem 3rem -2rem rgba(0, 0, 0, 0.7); }
 }
+
+/* Wide screenshot inside prose: breaks out of the reading measure */
+.prose > .shot-wide { max-width: none; margin-top: 2rem; margin-bottom: 1rem; }
+.shot-wide img {
+  border-radius: 8px;
+  border: 1px solid rgba(21, 32, 43, 0.25);
+}
+@media (prefers-color-scheme: dark) {
+  .shot-wide img { border-color: rgba(227, 235, 231, 0.18); }
+}

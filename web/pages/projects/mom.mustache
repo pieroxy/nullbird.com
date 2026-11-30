@@ -3,7 +3,7 @@
   {{$description}}MOM adds spam filtering and mail rules to any IMAP mailbox, for people who run their own mail server. Nothing about your mail leaves your machine.{{/description}}
   {{$page}}projects{{/page}}
   {{$content}}
-    <section class="page-hero project-hero">
+    <section class="page-hero project-hero has-wide-shot">
       <div class="container">
         <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
         <h1 class="project-title">MOM</h1>
@@ -16,6 +16,13 @@
         </dl>
       </div>
     </section>
+
+    <div class="container">
+      <figure class="wide-shot">
+        <a href="{{root}}assets/img/projects/mom/dashboard-1540.jpg"><picture><source type="image/webp" srcset="{{root}}assets/img/projects/mom/dashboard-800.webp 800w, {{root}}assets/img/projects/mom/dashboard-1540.webp 1540w" sizes="(min-width: 72rem) 67rem, 92vw"><img src="{{root}}assets/img/projects/mom/dashboard-800.jpg" srcset="{{root}}assets/img/projects/mom/dashboard-800.jpg 800w, {{root}}assets/img/projects/mom/dashboard-1540.jpg 1540w" sizes="(min-width: 72rem) 67rem, 92vw" width="1540" height="660" alt="The MOM home screen: three mail accounts with their message counts, rules and classifier training, and below them five reputation lists with their size and next refresh." decoding="async"></picture></a>
+        <figcaption>Three mail accounts with their rules and spam classifiers, and the reputation lists MOM keeps up to date. Addresses changed.</figcaption>
+      </figure>
+    </div>
 
     <article class="prose container">
       <h2>The problem</h2>
@@ -30,12 +37,22 @@
         <li>Learns rules by example: drop an email into a folder, and similar mail gets the same treatment from then on.</li>
         <li>Spots phishing tells, like an address hidden in the sender’s name or look-alike characters (“Pаypal” with a Cyrillic “а”).</li>
         <li>Detects spam with three classifiers, trained locally on your own mail.</li>
-        <li>Checks your own setup: is your mail configured to be delivered? SPF, DKIM, DMARC, reverse DNS, MX, DANE, MTA-STS and more.</li>
         <li>A web UI to manage accounts and rules, with per-account stats and a log showing, for each message, every rule it went through and why.</li>
       </ul>
+      <figure class="shot shot-wide">
+        <a href="{{root}}assets/img/projects/mom/decision-log-1768.jpg"><picture><source type="image/webp" srcset="{{root}}assets/img/projects/mom/decision-log-800.webp 800w, {{root}}assets/img/projects/mom/decision-log-1768.webp 1768w" sizes="(min-width: 72rem) 67rem, 92vw"><img src="{{root}}assets/img/projects/mom/decision-log-800.jpg" srcset="{{root}}assets/img/projects/mom/decision-log-800.jpg 800w, {{root}}assets/img/projects/mom/decision-log-1768.jpg 1768w" sizes="(min-width: 72rem) 67rem, 92vw" width="1768" height="941" alt="The MOM decision log: a list of handled messages, one expanded to show every rule it went through, with the body classifier rule that matched and moved it to the spam folder." loading="lazy" decoding="async"></picture></a>
+        <figcaption>The decision log: every rule a message went through, and the one that matched. Senders changed.</figcaption>
+      </figure>
 
       <h2>Where your data goes</h2>
       <p>Nowhere. Filtering only does DNS lookups for the SPF, DKIM, DMARC and FCrDNS checks: they reveal sender domains and IPs, never message content. Reputation lists are downloaded periodically, never queried for a specific message.</p>
+
+      <h2>Is your own mail delivered?</h2>
+      <p>Running your own mail server means your mail can end up in other people’s spam folders. MOM checks your setup: SPF, DKIM, DMARC and its reports, reverse DNS, MX, DANE, MTA-STS and the reputation of your IP and domain. With an SMTP sink configured, it checks a real test message too.</p>
+      <figure class="shot shot-wide">
+        <a href="{{root}}assets/img/projects/mom/delivery-check-1768.jpg"><picture><source type="image/webp" srcset="{{root}}assets/img/projects/mom/delivery-check-800.webp 800w, {{root}}assets/img/projects/mom/delivery-check-1768.webp 1768w" sizes="(min-width: 72rem) 67rem, 92vw"><img src="{{root}}assets/img/projects/mom/delivery-check-800.jpg" srcset="{{root}}assets/img/projects/mom/delivery-check-800.jpg 800w, {{root}}assets/img/projects/mom/delivery-check-1768.jpg 1768w" sizes="(min-width: 72rem) 67rem, 92vw" width="1768" height="1024" alt="The MOM delivery check: a row of results for SPF, DKIM, DMARC, reverse DNS, MX, DANE, MTA-STS and reputation, then the SPF and DKIM details for the domain." loading="lazy" decoding="async"></picture></a>
+        <figcaption>The delivery check: SPF passes, and the DKIM key could be stronger. Domain and addresses changed.</figcaption>
+      </figure>
 
       <h2>Get started</h2>
       <p>Download the jar from the <a href="https://github.com/pieroxy/mother-of-mailboxes/releases/latest">latest release</a> and run it in an empty folder:</p>
