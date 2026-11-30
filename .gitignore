@@ -1,3 +1,4 @@
+tests/
 target/
 dist/
 deploy.sh
