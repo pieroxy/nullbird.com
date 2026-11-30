@@ -471,3 +471,85 @@ code {
   line-height: 1.55;
   color: var(--on-egg-muted);
 }
+
+/* ---------- Screenshots ---------- */
+
+figure { margin: 0; }
+.hero-shot img,
+.shot img,
+.wide-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-shot a,
+.shot a,
+.wide-shot a { display: block; }
+
+/* Phone screenshots: rounded like the screen they come from, no fake device frame */
+.shot-phone img {
+  border-radius: 12% / 5.5%;
+  border: 1px solid rgba(21, 32, 43, 0.18);
+}
+.shot-tablet img {
+  border-radius: 3.5% / 2.6%;
+  border: 1px solid rgba(21, 32, 43, 0.18);
+}
+.wide-shot img {
+  border-radius: 8px;
+  border: 1px solid rgba(21, 32, 43, 0.25);
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Hero with a screenshot beside the text */
+.hero-split-text { min-width: 0; }
+.hero-shot {
+  width: min(70vw, 18rem);
+  margin: clamp(2.5rem, 6vw, 3.5rem) auto 0;
+}
+.hero-shot img { box-shadow: 0 2.5rem 3rem -2rem rgba(14, 82, 71, 0.55); }
+
+@media (min-width: 60rem) {
+  .hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
+    gap: 4rem;
+    align-items: start;
+  }
+  .hero-shot { width: auto; margin: 2.5rem 0 0; }
+}
+/* Wide enough: the phone hangs over the edge of the colored field */
+@media (min-width: 76rem) {
+  .hero-shot { position: relative; z-index: 1; margin-bottom: -9rem; }
+}
+
+/* A wide screenshot straddling the colored field and the page */
+.project-hero.has-wide-shot { padding-bottom: clamp(5rem, 12vw, 10rem); }
+.wide-shot {
+  position: relative;
+  margin-top: calc(-1 * clamp(3.5rem, 9vw, 7.5rem));
+}
+
+/* Gallery inside prose: equal heights, widths follow the aspect ratios */
+.prose > .gallery {
+  max-width: 46rem;
+  display: grid;
+  grid-template-columns: 75fr 46fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+}
+@media (max-width: 30rem) {
+  .prose > .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery .shot-phone { width: 70%; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .shot-phone img, .shot-tablet img, .wide-shot img { border-color: rgba(227, 235, 231, 0.18); }
+  .hero-shot img { box-shadow: 0 2.5rem 3rem -2rem rgba(0, 0, 0, 0.7); }
+}

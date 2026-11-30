@@ -4,7 +4,8 @@
   {{$page}}projects{{/page}}
   {{$content}}
     <section class="page-hero project-hero">
-      <div class="container">
+      <div class="container hero-split">
+        <div class="hero-split-text">
         <p class="crumbs"><a href="{{root}}projects/index.html">Projects</a></p>
         <h1 class="project-title">notes</h1>
         <p class="project-pitch">Simple notes that stay yours.</p>
@@ -15,6 +16,10 @@
           <div><dt>License</dt><dd>GPL-3.0</dd></div>
           <div><dt>Latest release</dt><dd>v1.2.1</dd></div>
         </dl>
+        </div>
+        <figure class="hero-shot shot-phone">
+          <a href="{{root}}assets/img/projects/notes/phone-note-800.jpg"><picture><source type="image/webp" srcset="{{root}}assets/img/projects/notes/phone-note-400.webp 400w, {{root}}assets/img/projects/notes/phone-note-800.webp 800w" sizes="(min-width: 60rem) 300px, 70vw"><img src="{{root}}assets/img/projects/notes/phone-note-400.jpg" srcset="{{root}}assets/img/projects/notes/phone-note-400.jpg 400w, {{root}}assets/img/projects/notes/phone-note-800.jpg 800w" sizes="(min-width: 60rem) 300px, 70vw" width="400" height="869" alt="nullbird notes on an iPhone: a note titled Weekend in Lisbon, with a checklist for each day of the trip." fetchpriority="high" decoding="async"></picture></a>
+        </figure>
       </div>
     </section>
 
@@ -40,6 +45,18 @@
 
       <h2>Yours</h2>
       <p>Your notes are plain JSON files, in a folder on your server. Nothing is sent anywhere else. Back it up like any other folder.</p>
+
+      <h2>What it looks like</h2>
+      <div class="gallery">
+        <figure class="shot shot-tablet">
+          <a href="{{root}}assets/img/projects/notes/tablet-note-1400.jpg"><picture><source type="image/webp" srcset="{{root}}assets/img/projects/notes/tablet-note-700.webp 700w, {{root}}assets/img/projects/notes/tablet-note-1400.webp 1400w" sizes="(min-width: 60rem) 28rem, 60vw"><img src="{{root}}assets/img/projects/notes/tablet-note-700.jpg" srcset="{{root}}assets/img/projects/notes/tablet-note-700.jpg 700w, {{root}}assets/img/projects/notes/tablet-note-1400.jpg 1400w" sizes="(min-width: 60rem) 34rem, 60vw" width="700" height="933" alt="nullbird notes on an iPad: tags on the left, the list of notes in the middle, and the open note on the right." loading="lazy" decoding="async"></picture></a>
+          <figcaption>On an iPad: tags, notes and the open note, side by side.</figcaption>
+        </figure>
+        <figure class="shot shot-phone">
+          <a href="{{root}}assets/img/projects/notes/phone-dark-800.jpg"><picture><source type="image/webp" srcset="{{root}}assets/img/projects/notes/phone-dark-400.webp 400w, {{root}}assets/img/projects/notes/phone-dark-800.webp 800w" sizes="(min-width: 60rem) 17rem, 38vw"><img src="{{root}}assets/img/projects/notes/phone-dark-400.jpg" srcset="{{root}}assets/img/projects/notes/phone-dark-400.jpg 400w, {{root}}assets/img/projects/notes/phone-dark-800.jpg 800w" sizes="(min-width: 60rem) 21rem, 38vw" width="400" height="869" alt="nullbird notes in dark mode on an iPhone, showing a shakshuka recipe." loading="lazy" decoding="async"></picture></a>
+          <figcaption>Dark mode, on an iPhone.</figcaption>
+        </figure>
+      </div>
 
       <h2>Get started</h2>
       <p>With Java 17 and the jar from the <a href="https://github.com/pieroxy/nullbird-notes/releases/latest">latest release</a>:</p>
